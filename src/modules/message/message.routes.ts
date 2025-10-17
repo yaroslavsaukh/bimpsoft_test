@@ -1,19 +1,6 @@
 import { FastifyInstance } from 'fastify';
 import { messageController } from './message.controller';
-
-import { CreateTextMessageDto, MessageListQuery } from './dto';
-
-export interface CreateTextMessageRequest {
-  Body: CreateTextMessageDto;
-}
-
-export interface MessageListRequest {
-  Querystring: MessageListQuery;
-}
-
-export interface MessageContentRequest {
-  Querystring: { uuid: string };
-}
+import { CreateTextMessageRequest, MessageListRequest, MessageContentRequest } from './dto';
 
 export default async function messageRoutes(fastify: FastifyInstance) {
   const controller = messageController(fastify);
