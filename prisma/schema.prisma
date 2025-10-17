@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  uuid      String    @id @default(uuid())
+  login     String    @unique
+  password  String
+  createdAt DateTime  @default(now())
+  messages  Message[]
+}
+
+model Message {
+  uuid      String      @id @default(uuid())
+  type      MessageType
+  content   String
+  filePath  String?
+  mimeType  String?
+  createdAt DateTime    @default(now())
+  userId    String
+  user      User        @relation(fields: [userId], references: [uuid])
+}
+
+enum MessageType {
+  TEXT
+  FILE
+}
